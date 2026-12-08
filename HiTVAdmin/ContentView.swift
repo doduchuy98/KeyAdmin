@@ -13,7 +13,7 @@ struct ContentView: View {
             VStack(spacing: 22) {
                 Image(systemName: "checkmark.shield").font(.system(size: 72))
                 Text("HiTV Admin").font(.largeTitle.bold()).foregroundColor(.white)
-                Text("QUẢN LÝ BẢN QUYỀN").font(.caption.tracking(3))
+                Text("QUẢN LÝ BẢN QUYỀN").font(.caption).tracking(3)
                 Button(unlocked ? "Mở trang quản trị" : "Mở khóa thiết bị") {
                     if unlocked { browser = true } else { authenticate() }
                 }.buttonStyle(.borderedProminent).tint(Color(red: 0.72, green: 0.59, blue: 0.35)).controlSize(.large)

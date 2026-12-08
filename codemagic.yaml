@@ -11,7 +11,8 @@ workflows:
           xcodegen generate
       - name: Build unsigned application
         script: |
-          xcodebuild -project HiTVAdmin.xcodeproj -scheme HiTVAdmin -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          set -o pipefail
+          xcodebuild -project HiTVAdmin.xcodeproj -scheme HiTVAdmin -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee xcodebuild.log
       - name: Package IPA
         script: |
           mkdir -p Payload
@@ -19,3 +20,4 @@ workflows:
           zip -qry HiTVAdmin.ipa Payload
     artifacts:
       - HiTVAdmin.ipa
+      - xcodebuild.log
